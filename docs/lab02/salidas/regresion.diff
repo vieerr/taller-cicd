@@ -1,0 +1,12 @@
+--- a/persona.service.ts
++++ b/persona.service.ts
+@@ -42,7 +42,8 @@
+   async findOne(id: string): Promise<Persona> {
+     const persona = await this.personaRepository.findOneBy({ id_persona: id });
+     if (!persona) {
+-      throw new NotFoundException(`Persona con id ${id} no encontrada`);
++      // ÚNICAMENTE para provocar el defecto del ejercicio
++      return null as unknown as Persona;
+     }
+     return persona;
+   }

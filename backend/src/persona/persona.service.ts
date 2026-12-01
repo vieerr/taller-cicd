@@ -40,9 +40,7 @@ export class PersonaService {
   }
 
   async findOne(id: string): Promise<Persona> {
-    const persona = await this.personaRepository.findOne({
-      where: { id_persona: id },
-    });
+    const persona = await this.personaRepository.findOneBy({ id_persona: id });
     if (!persona) {
       throw new NotFoundException(`Persona con id ${id} no encontrada`);
     }
@@ -51,7 +49,7 @@ export class PersonaService {
 
   async update(id: string, updatePersonaDto: UpdatePersonaDto): Promise<Persona> {
     const persona = await this.findOne(id);
-    this.personaRepository.merge(persona, updatePersonaDto);
+    Object.assign(persona, updatePersonaDto);
     try {
       return await this.personaRepository.save(persona);
     } catch (error) {
