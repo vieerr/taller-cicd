@@ -56,6 +56,12 @@ Estado inicial de la rama y PostgreSQL detenido:
 
 **Ajuste del servicio:** la guía especifica un mock con `create`, `save`, `find`, `findOneBy` y `remove`. Por eso `PersonaService.findOne()` pasó a usar `findOneBy({ id_persona })` en lugar de `findOne({ where })`, y `update()` aplica los cambios con `Object.assign` en lugar de `repository.merge`. El comportamiento HTTP no cambia.
 
+## Código de las pruebas
+
+![Setup](capturas/17-spec-setup.png)
+![C01–C05](capturas/18-spec-c01-c05.png)
+![C06–C10](capturas/19-spec-c06-c10.png)
+
 ## 2. Matriz de casos (C01–C10)
 
 Datos de ejemplo: `id_persona = '550e8400-e29b-41d4-a716-446655440000'`.
@@ -125,35 +131,38 @@ Reporte HTML (`coverage/lcov-report`):
 - **Final:** se supera la meta del 80 % en sentencias y ramas. Las ramas de `manejarError` quedan cubiertas: C02 cubre el código `23505` y C03 cubre el error que se propaga.
 - **Línea pendiente (56):** es el `catch` de `update` cuando `save` falla, por ejemplo al cambiar la identificación por una ya existente. Para llegar al 100 % haría falta un caso adicional (C11) donde `save` rechace con `23505` dentro de `update`.
 
-## 5. Detección de una regresión
+## 5. Detección de regresiones: tres defectos controlados
 
-**Defecto controlado** en `findOne()` ([diff](salidas/regresion.diff)):
+Cada defecto se introdujo **temporalmente** y de uno en uno. Después se ejecutó `npm test -- persona.service.spec.ts` y se restauró el código original.
 
-```diff
-     if (!persona) {
--      throw new NotFoundException(`Persona con id ${id} no encontrada`);
-+      // ÚNICAMENTE para provocar el defecto del ejercicio
-+      return null as unknown as Persona;
-     }
-```
+| Defecto | Cambio introducido | Pruebas fallidas | Causa |
+|---|---|---|---|
+| D1 | `findOne`: `throw new NotFoundException(...)` → `return null as unknown as Persona` | C06, C08, C10 | C06: la promesa se resuelve con `null`. C08: `Object.assign(null, dto)` lanza `TypeError`. C10: `remove` termina sin error. `update` y `remove` reutilizan `findOne`. |
+| D2 | `manejarError`: `code === '23505'` → `code === '23503'` | C02 | La violación de unicidad ya no se reconoce: se propaga `QueryFailedError` (`Expected constructor: ConflictException`, `Received constructor: QueryFailedError`). |
+| D3 | `remove`: se omite `await this.personaRepository.remove(persona)` | C09 | El servicio responde "Persona eliminada" sin borrar nada (`expect(repo.remove).toHaveBeenCalledWith(entidad)`, `Number of calls: 0`). |
 
-**Resultado:** 3 pruebas fallan y 7 pasan ([salida completa](salidas/regresion.txt)).
+**¿Otras pruebas podrían fallar?** Sí. Con D1 fallan también C08 y C10, porque un defecto en un método base se propaga a sus consumidores. D3 muestra además que verificar solo el valor de retorno no basta: la aserción sobre la llamada al mock es la que detecta el defecto.
 
-![Diff del defecto](capturas/08-regresion-diff.png)
+### D1: `findOne` no lanza NotFoundException
 
-![Jest detecta la regresión](capturas/09-regresion-falla.png)
+![Diff D1](capturas/08-regresion-diff.png)
+![D1 falla](capturas/09-regresion-falla.png)
 
-| Caso | Falla | Causa |
-|---|---|---|
-| C06 | `Received promise resolved instead of rejected` | `findOne` ya no lanza `NotFoundException`: resuelve `null`. |
-| C08 | `Expected constructor: NotFoundException` / `Received constructor: TypeError: Cannot convert undefined or null to object` | `update` llama a `findOne`, recibe `null` y `Object.assign(null, dto)` lanza `TypeError`. |
-| C10 | `Received promise resolved instead of rejected` | `remove` llama a `findOne`, recibe `null` y termina "eliminando" sin error. |
+### D2: código de error incorrecto
 
-**¿Otras pruebas podrían fallar?** Sí. Además de C06 fallan C08 y C10, porque `update` y `remove` reutilizan `findOne`. Un defecto en un método base se propaga a sus consumidores, y las pruebas lo detectan aunque no apunten directamente al método modificado.
+![Diff D2](capturas/12-defecto2-diff.png)
+![D2 falla](capturas/13-defecto2-falla.png)
 
-**Restauración:** se restableció la línea original. `git diff -- src/persona/persona.service.ts` no muestra el defecto y Jest vuelve a mostrar `Tests: 10 passed, 10 total` ([salida](salidas/restaurado.txt)).
+### D3: remove no elimina
 
-![Código restaurado, 10/10](capturas/10-restaurado.png)
+![Diff D3](capturas/14-defecto3-diff.png)
+![D3 falla](capturas/15-defecto3-falla.png)
+
+### Restauración
+
+`git diff -- src/persona/persona.service.ts` vacío y la suite otra vez en `10 passed` ([salidas](salidas/)).
+
+![Restaurado](capturas/16-restaurado-final.png)
 
 ## 6. Registro del uso de asistente de IA
 
@@ -173,7 +182,7 @@ Reporte HTML (`coverage/lcov-report`):
 | P6 | *"`jest.fn()` importado de `@jest/globals` me da errores de tipo al usar `mockResolvedValue`. ¿Cómo lo tipo sin usar `any` en todo el archivo?"* | Declarar `type AnyFn = (...args: any[]) => any` y crear los mocks con `jest.fn<AnyFn>()`. El repositorio simulado se tipa como `{ create: jest.Mock<AnyFn>; ... }`. | Aceptado. El `any` queda en un solo alias en lugar de repetirse en cada mock. |
 | P7 | *"En C07 actualizo el teléfono con `Object.assign`. ¿Puede eso contaminar otras pruebas si reutilizo `personaEjemplo`?"* | Sí. `Object.assign` modifica el objeto recibido y `findOneBy` devolvería la misma referencia compartida. Recomendó entregar una copia por prueba (`{ ...personaEjemplo }`) y recrear los mocks en `beforeEach`. | **Decisión 3:** copia por prueba. Verificado: la suite pasa en cualquier orden. |
 | P8 | *"El reporte marca sin cubrir la línea 56 con 87.5 % de ramas. ¿Qué camino falta y vale la pena cubrirlo?"* | La línea 56 es el `catch` de `update` cuando `save` falla, por ejemplo al cambiar la identificación por una existente. Faltaría un C11 donde `save` rechace con `23505` dentro de `update`. | No se agregó C11, porque la guía fija 10 casos y la meta del 80 % ya se cumple. Queda documentado en la sección 4 como mejora. |
-| P9 | *"Si dentro de `findOne` cambio el `throw new NotFoundException` por `return null`, ¿qué pruebas deberían fallar y por qué?"* | C06 directamente. También C08 y C10, porque `update` y `remove` reutilizan `findOne`. En C08, `Object.assign(null, dto)` lanzaría `TypeError`. | Confirmado al ejecutar Jest: fallan exactamente C06, C08 y C10 (sección 5). La predicción coincidió con la ejecución real. |
+| P9 | *"Propón tres defectos controlados distintos en `PersonaService` y predice qué casos deberían detectar cada uno."* | D1 (`findOne` sin excepción) → C06, C08, C10. D2 (código de error incorrecto) → C02. D3 (`remove` omitido) → C09. | Predicción confirmada al ejecutar Jest (sección 5). |
 
 ### 6.2 Decisiones técnicas justificadas
 
