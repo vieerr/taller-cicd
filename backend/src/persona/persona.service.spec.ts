@@ -12,10 +12,10 @@ type AnyFn = (...args: any[]) => any;
 
 const personaEjemplo: Persona = {
   id_persona: '550e8400-e29b-41d4-a716-446655440000',
-  nombres: 'Ana María',
-  apellidos: 'Pérez Gómez',
+  nombres: 'Olivier Flavio',
+  apellidos: 'Paspuel Castillo',
   identificacion: '1234567890',
-  correo: 'ana.perez@example.com',
+  correo: 'olivier.paspuel@example.com',
   telefono: '0991234567',
   estado: true,
 };
