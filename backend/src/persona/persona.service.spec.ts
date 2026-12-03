@@ -75,7 +75,7 @@ describe('PersonaService', () => {
     const resultado = await service.create(dto);
 
     // Assert
-    expect(repo.create).toHaveBeenCalledTimes(2); // FALLO INTENCIONAL (Lab 03): debe ser 1
+    expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledWith(entidad);
     expect(resultado).toEqual(personaEjemplo);
   });
