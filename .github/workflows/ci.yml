@@ -24,6 +24,10 @@ jobs:
           cache-dependency-path: 'backend/package-lock.json'
       - name: Instalar dependencias
         run: npm ci
+      - name: Analisis estatico (ESLint y TypeScript)
+        run: |
+          npm run lint
+          npm run typecheck
       - name: Pruebas unitarias y cobertura de PersonaService
         run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
       - name: Compilar backend NestJS
