@@ -8,6 +8,8 @@ import { UpdatePersonaDto } from './dto/update-persona.dto.js';
 import { Persona } from './entities/persona.entity.js';
 import { PersonaService } from './persona.service.js';
 
+// Firma genérica para los mocks del repositorio: cada caso define su propio valor de retorno.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyFn = (...args: any[]) => any;
 
 const personaEjemplo: Persona = {
