@@ -8,9 +8,14 @@ import { UpdatePersonaDto } from './dto/update-persona.dto.js';
 import { Persona } from './entities/persona.entity.js';
 import { PersonaService } from './persona.service.js';
 
-// Firma genérica para los mocks del repositorio: cada caso define su propio valor de retorno.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyFn = (...args: any[]) => any;
+// Firmas de los métodos del repositorio TypeORM que usa PersonaService.
+type RepoMock = {
+  create: jest.Mock<(dto: CreatePersonaDto) => Persona>;
+  save: jest.Mock<(persona: Persona) => Promise<Persona>>;
+  find: jest.Mock<(opciones?: unknown) => Promise<Persona[]>>;
+  findOneBy: jest.Mock<(where: { id_persona: string }) => Promise<Persona | null>>;
+  remove: jest.Mock<(persona: Persona) => Promise<Persona>>;
+};
 
 const personaEjemplo: Persona = {
   id_persona: '550e8400-e29b-41d4-a716-446655440000',
@@ -31,21 +36,15 @@ const crearErrorDuplicado = (): QueryFailedError =>
 
 describe('PersonaService', () => {
   let service: PersonaService;
-  let repo: {
-    create: jest.Mock<AnyFn>;
-    save: jest.Mock<AnyFn>;
-    find: jest.Mock<AnyFn>;
-    findOneBy: jest.Mock<AnyFn>;
-    remove: jest.Mock<AnyFn>;
-  };
+  let repo: RepoMock;
 
   beforeEach(async () => {
     repo = {
-      create: jest.fn<AnyFn>(),
-      save: jest.fn<AnyFn>(),
-      find: jest.fn<AnyFn>(),
-      findOneBy: jest.fn<AnyFn>(),
-      remove: jest.fn<AnyFn>(),
+      create: jest.fn<RepoMock['create']>(),
+      save: jest.fn<RepoMock['save']>(),
+      find: jest.fn<RepoMock['find']>(),
+      findOneBy: jest.fn<RepoMock['findOneBy']>(),
+      remove: jest.fn<RepoMock['remove']>(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -161,7 +160,7 @@ describe('PersonaService', () => {
     const id = personaEjemplo.id_persona;
     const dto: UpdatePersonaDto = { telefono: '0987654321' };
     repo.findOneBy.mockResolvedValue({ ...personaEjemplo });
-    repo.save.mockImplementation(async (e: unknown) => e);
+    repo.save.mockImplementation((persona) => Promise.resolve(persona));
 
     // Act
     const resultado = await service.update(id, dto);

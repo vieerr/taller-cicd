@@ -81,7 +81,7 @@ describe('PersonaService - Integracion', () => {
 
     expect(resultado.id_persona).toBeDefined();
     expect(guardado).not.toBeNull();
-    expect(guardado).toMatchObject(dto);
+    expect(guardado).toMatchObject({ ...dto });
     expect(await repo.count()).toBe(1);
   });
 
