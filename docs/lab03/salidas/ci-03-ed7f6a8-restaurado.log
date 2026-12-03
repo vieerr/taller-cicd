@@ -1,0 +1,253 @@
+validar-backend	Set up job	﻿2026-12-03T12:50:47.2361084Z Current runner version: '2.338.2'
+validar-backend	Set up job	2026-12-03T12:50:47.2389897Z ##[group]Runner Image Provisioner
+validar-backend	Set up job	2026-12-03T12:50:47.2390888Z Hosted Compute Agent
+validar-backend	Set up job	2026-12-03T12:50:47.2391640Z Version: 20261111.635
+validar-backend	Set up job	2026-12-03T12:50:47.2392444Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+validar-backend	Set up job	2026-12-03T12:50:47.2393314Z Build Date: 2026-11-11T01:49:01Z
+validar-backend	Set up job	2026-12-03T12:50:47.2394291Z Worker ID: {df38c029-fa6e-4f8f-83ae-591ae2fb4a5c}
+validar-backend	Set up job	2026-12-03T12:50:47.2395240Z Region: eastus
+validar-backend	Set up job	2026-12-03T12:50:47.2395926Z Cloud: Azure
+validar-backend	Set up job	2026-12-03T12:50:47.2396652Z ##[endgroup]
+validar-backend	Set up job	2026-12-03T12:50:47.2398279Z ##[group]Operating System
+validar-backend	Set up job	2026-12-03T12:50:47.2399008Z Ubuntu
+validar-backend	Set up job	2026-12-03T12:50:47.2399724Z 26.04.1
+validar-backend	Set up job	2026-12-03T12:50:47.2400378Z LTS
+validar-backend	Set up job	2026-12-03T12:50:47.2401012Z ##[endgroup]
+validar-backend	Set up job	2026-12-03T12:50:47.2401691Z ##[group]Runner Image
+validar-backend	Set up job	2026-12-03T12:50:47.2402403Z Image: ubuntu-26.04
+validar-backend	Set up job	2026-12-03T12:50:47.2403196Z Version: 20261122.9.1
+validar-backend	Set up job	2026-12-03T12:50:47.2404757Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+validar-backend	Set up job	2026-12-03T12:50:47.2406979Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+validar-backend	Set up job	2026-12-03T12:50:47.2408255Z ##[endgroup]
+validar-backend	Set up job	2026-12-03T12:50:47.2410202Z ##[group]GITHUB_TOKEN Permissions
+validar-backend	Set up job	2026-12-03T12:50:47.2412518Z Contents: read
+validar-backend	Set up job	2026-12-03T12:50:47.2413560Z Metadata: read
+validar-backend	Set up job	2026-12-03T12:50:47.2414237Z ##[endgroup]
+validar-backend	Set up job	2026-12-03T12:50:47.2416634Z Secret source: Actions
+validar-backend	Set up job	2026-12-03T12:50:47.2417789Z Cache mode: write
+validar-backend	Set up job	2026-12-03T12:50:47.2418840Z Prepare workflow directory
+validar-backend	Set up job	2026-12-03T12:50:47.3186570Z Prepare all required actions
+validar-backend	Set up job	2026-12-03T12:50:47.3316044Z Getting action download info
+validar-backend	Set up job	2026-12-03T12:50:47.6265299Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+validar-backend	Set up job	2026-12-03T12:50:47.7206587Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+validar-backend	Set up job	2026-12-03T12:50:47.9339020Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+validar-backend	Set up job	2026-12-03T12:50:48.2460867Z Complete job name: validar-backend
+validar-backend	Descargar codigo del repositorio	﻿2026-12-03T12:50:48.3179449Z ##[group]Run actions/checkout@v6
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3180303Z with:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3180701Z   repository: vieerr/taller-cicd
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3184323Z   token: ***
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3184717Z   ssh-strict: true
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3185100Z   ssh-user: git
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3185489Z   persist-credentials: true
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3185922Z   clean: true
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3186306Z   sparse-checkout-cone-mode: true
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3186754Z   fetch-depth: 1
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3187129Z   fetch-tags: false
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3187511Z   show-progress: true
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3187905Z   lfs: false
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3188270Z   submodules: false
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3188673Z   set-safe-directory: true
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3189110Z   allow-unsafe-pr-checkout: false
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.3189714Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5718982Z Syncing repository: vieerr/taller-cicd
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5721573Z ##[group]Getting Git version info
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5722846Z Working directory is '/home/runner/work/taller-cicd/taller-cicd'
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5768255Z [command]/usr/bin/git version
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5844310Z git version 2.56.1
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5876435Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5887993Z Temporarily overriding HOME='/home/runner/work/_temp/60267975-d203-461e-b7a8-3b3b95ddfcd9' before making global git config changes
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5898147Z Adding repository directory to the temporary git global config as a safe directory
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.5900752Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/taller-cicd/taller-cicd
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6010451Z Deleting the contents of '/home/runner/work/taller-cicd/taller-cicd'
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6017745Z ##[group]Determining repository object format
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6021480Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6024542Z ##[group]Initializing the repository
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6026530Z [command]/usr/bin/git init /home/runner/work/taller-cicd/taller-cicd
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6112165Z hint: Using 'master' as the name for the initial branch. This default branch name
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6115554Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6120268Z hint: to use in all of your new repositories, which will suppress this warning,
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6122576Z hint: call:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6123974Z hint:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6125914Z hint: 	git config --global init.defaultBranch <name>
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6149581Z hint:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6151784Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6154552Z hint: 'development'. The just-created branch can be renamed via this command:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6156744Z hint:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6157879Z hint: 	git branch -m <name>
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6159172Z hint:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6160907Z hint: Disable this message with "git config set advice.defaultBranchName false"
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6164298Z Initialized empty Git repository in /home/runner/work/taller-cicd/taller-cicd/.git/
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6169097Z [command]/usr/bin/git remote add origin https://github.com/vieerr/taller-cicd
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6275325Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6280034Z ##[group]Disabling automatic garbage collection
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6281901Z [command]/usr/bin/git config --local gc.auto 0
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6318249Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6320668Z ##[group]Setting up auth
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6344379Z Removing SSH command configuration
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6346533Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6354014Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6853044Z Removing HTTP extra header
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6860359Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.6897104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7147721Z Removing includeIf entries pointing to credentials config files
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7150410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7180019Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7425380Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7462067Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git.path /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7492725Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7532455Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7563754Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7635035Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7654662Z ##[group]Fetching the repository
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:48.7665296Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ed7f6a806a026fe9ff05b54153e466627c06a690:refs/remotes/origin/desarrollo
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1587150Z From https://github.com/vieerr/taller-cicd
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1589270Z  * [new ref]         ed7f6a806a026fe9ff05b54153e466627c06a690 -> origin/desarrollo
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1599230Z [command]/usr/bin/git branch --list --remote origin/desarrollo
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1601304Z   origin/desarrollo
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1605673Z [command]/usr/bin/git rev-parse refs/remotes/origin/desarrollo
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1626177Z ed7f6a806a026fe9ff05b54153e466627c06a690
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1635364Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1637373Z ##[group]Determining the checkout info
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1640810Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1642168Z [command]/usr/bin/git sparse-checkout disable
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1691595Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1721009Z ##[group]Checking out the ref
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1723926Z [command]/usr/bin/git checkout --progress --force -B desarrollo refs/remotes/origin/desarrollo
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1908622Z Switched to a new branch 'desarrollo'
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1921343Z branch 'desarrollo' set up to track 'origin/desarrollo'.
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1930450Z ##[endgroup]
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.1962775Z [command]/usr/bin/git log -1 --format=%H
+validar-backend	Descargar codigo del repositorio	2026-12-03T12:50:49.2002324Z ed7f6a806a026fe9ff05b54153e466627c06a690
+validar-backend	Configurar Node.js 22	﻿2026-12-03T12:50:49.2397443Z ##[group]Run actions/setup-node@v7
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2398815Z with:
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2399833Z   node-version: 22
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2400920Z   cache: npm
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2402125Z   cache-dependency-path: backend/package-lock.json
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2473519Z   check-latest: false
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2474712Z   allow-alpha: false
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2487582Z   token: ***
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2488768Z   package-manager-cache: true
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.2490057Z ##[endgroup]
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.3878928Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.4839681Z ##[group]Environment details
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.8455237Z node: v22.23.5
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.8468627Z npm: 10.9.9
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.8504390Z yarn: 1.22.22
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.8535227Z ##[endgroup]
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.8554855Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:49.9905009Z /home/runner/.npm
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:50.0691863Z Cache hit for: node-cache-Linux-x64-npm-75961399afd9243dd501781bf966de643fdb1c642c9eaeac2399cb91fe350baa
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:50.6627827Z Received 81189058 of 81189058 (100.0%), 141.0 MBs/sec
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:50.6628869Z Cache Size: ~77 MB (81189058 B)
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:50.6706386Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1f9806fb-bdaf-4373-a12d-07e3d9d8cb92/cache.tzst -P -C /home/runner/work/taller-cicd/taller-cicd --use-compress-program unzstd
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:50.9571998Z Cache restored successfully
+validar-backend	Configurar Node.js 22	2026-12-03T12:50:50.9615202Z Cache restored from key: node-cache-Linux-x64-npm-75961399afd9243dd501781bf966de643fdb1c642c9eaeac2399cb91fe350baa
+validar-backend	Instalar dependencias	﻿2026-12-03T12:50:50.9832843Z ##[group]Run npm ci
+validar-backend	Instalar dependencias	2026-12-03T12:50:50.9833105Z [36;1mnpm ci[0m
+validar-backend	Instalar dependencias	2026-12-03T12:50:50.9872725Z shell: /usr/bin/bash -e {0}
+validar-backend	Instalar dependencias	2026-12-03T12:50:50.9873004Z ##[endgroup]
+validar-backend	Instalar dependencias	2026-12-03T12:50:53.6613038Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+validar-backend	Instalar dependencias	2026-12-03T12:50:53.7898752Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4464209Z 
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4484817Z added 695 packages, and audited 696 packages in 6s
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4503723Z 
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4524128Z 168 packages are looking for funding
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4524801Z   run `npm fund` for details
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4946617Z 
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4959176Z 5 vulnerabilities (2 low, 1 moderate, 2 high)
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4973592Z 
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.4994008Z To address all issues (including breaking changes), run:
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.5003790Z   npm audit fix --force
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.5023640Z 
+validar-backend	Instalar dependencias	2026-12-03T12:50:57.5033855Z Run `npm audit` for details.
+validar-backend	Pruebas Jest y cobertura de PersonaService	﻿2026-12-03T12:50:57.5873748Z ##[group]Run npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.5874766Z [36;1mnpm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts[0m
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.5914144Z shell: /usr/bin/bash -e {0}
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.5914483Z ##[endgroup]
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.7038324Z 
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.7039100Z > backend@0.0.1 test
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.7040758Z > node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:57.7042380Z 
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:59.7141394Z (node:2181) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:59.7142713Z (Use `node --trace-warnings ...` to show where the warning was created)
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:59.7204268Z PASS src/persona/persona.service.spec.ts
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:59.9794823Z PASS src/app.controller.spec.ts
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:59.9980294Z --------------------|---------|----------|---------|---------|-------------------
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:50:59.9994116Z File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0004242Z --------------------|---------|----------|---------|---------|-------------------
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0014205Z All files           |   95.65 |     87.5 |     100 |   95.45 |                   
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0034089Z  persona.service.ts |   95.65 |     87.5 |     100 |   95.45 | 56                
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0054170Z --------------------|---------|----------|---------|---------|-------------------
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0063819Z 
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0076407Z Test Suites: 2 passed, 2 total
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0077075Z Tests:       11 passed, 11 total
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0077615Z Snapshots:   0 total
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0078084Z Time:        1.935 s
+validar-backend	Pruebas Jest y cobertura de PersonaService	2026-12-03T12:51:00.0078526Z Ran all test suites.
+validar-backend	Compilar backend NestJS	﻿2026-12-03T12:51:00.1105127Z ##[group]Run npm run build
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1105395Z [36;1mnpm run build[0m
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1135409Z shell: /usr/bin/bash -e {0}
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1135629Z ##[endgroup]
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1939030Z 
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1940318Z > backend@0.0.1 build
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1940935Z > nest build
+validar-backend	Compilar backend NestJS	2026-12-03T12:51:00.1941695Z 
+validar-backend	Guardar reporte de cobertura	﻿2026-12-03T12:51:02.6337357Z ##[group]Run actions/upload-artifact@v4
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6337637Z with:
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6337819Z   name: cobertura-persona
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6338027Z   path: backend/coverage/
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6338229Z   if-no-files-found: warn
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6338430Z   compression-level: 6
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6338615Z   overwrite: false
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6338796Z   include-hidden-files: false
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.6338996Z ##[endgroup]
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.7751497Z (node:2219) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.7752788Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.8079219Z With the provided path, there will be 12 files uploaded
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.8080215Z Artifact name is valid!
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.8080676Z Root directory input is valid!
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:02.9952098Z Beginning upload of artifact content to blob storage
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.0309310Z (node:2219) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.0812555Z Uploaded bytes 19228
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.1006158Z Finished uploading artifact content to blob storage!
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.1016699Z SHA256 digest of uploaded artifact zip is 37f80dac9784b2f7351fac74358e8df2e74394c125dcf630bf5026e7848583a5
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.1018216Z Finalizing artifact upload
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.6107904Z Artifact cobertura-persona.zip successfully finalized. Artifact ID 15719149455
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.6109234Z Artifact cobertura-persona has been successfully uploaded! Final size is 19228 bytes. Artifact ID is 15719149455
+validar-backend	Guardar reporte de cobertura	2026-12-03T12:51:03.6116519Z Artifact download URL: https://github.com/vieerr/taller-cicd/actions/runs/47109618867/artifacts/15719149455
+validar-backend	Post Configurar Node.js 22	﻿2026-12-03T12:51:03.6288578Z Post job cleanup.
+validar-backend	Post Configurar Node.js 22	2026-12-03T12:51:03.7233080Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-75961399afd9243dd501781bf966de643fdb1c642c9eaeac2399cb91fe350baa, not saving cache.
+validar-backend	Post Descargar codigo del repositorio	﻿2026-12-03T12:51:03.7349070Z Post job cleanup.
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8106177Z [command]/usr/bin/git version
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8154948Z git version 2.56.1
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8209144Z Temporarily overriding HOME='/home/runner/work/_temp/4fb9fc71-d6b3-4fc7-92c6-35ceb5c662ae' before making global git config changes
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8216707Z Adding repository directory to the temporary git global config as a safe directory
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8226140Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/taller-cicd/taller-cicd
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8334700Z Removing SSH command configuration
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8355880Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.8395098Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9194674Z Removing HTTP extra header
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9233609Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9295229Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9734184Z Removing includeIf entries pointing to credentials config files
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9748590Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9757395Z includeif.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9758470Z includeif.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git/worktrees/*.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9759335Z includeif.gitdir:/github/workspace/.git.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9760066Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9761912Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9807542Z /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9852745Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git.path /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9870148Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git/worktrees/*.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9914306Z /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9964044Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/taller-cicd/taller-cicd/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:03.9967738Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0002935Z /github/runner_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0047968Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0065700Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0102238Z /github/runner_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0124882Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0180499Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+validar-backend	Post Descargar codigo del repositorio	2026-12-03T12:51:04.0430390Z Removing credentials config '/home/runner/work/_temp/git-credentials-51c175b0-76d0-47e7-98d8-0bcb25112492.config'
+validar-backend	Complete job	﻿2026-12-03T12:51:04.0563168Z Cleaning up orphan processes
+validar-backend	Complete job	2026-12-03T12:51:04.0844102Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

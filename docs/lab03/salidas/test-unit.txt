@@ -1,0 +1,22 @@
+
+> backend@0.0.1 test:unit
+> npm test -- --runInBand --testPathIgnorePatterns=persona.integration.spec.ts --coverage --collectCoverageFrom=src/persona/persona.service.ts
+
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testPathIgnorePatterns=persona.integration.spec.ts --coverage --collectCoverageFrom=src/persona/persona.service.ts
+
+PASS src/persona/persona.service.spec.ts
+PASS src/app.controller.spec.ts
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   95.65 |     87.5 |     100 |   95.45 |                   
+ persona.service.ts |   95.65 |     87.5 |     100 |   95.45 | 56                
+--------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        2.031 s, estimated 4 s
+Ran all test suites.
