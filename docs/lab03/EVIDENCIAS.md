@@ -4,6 +4,8 @@ Construcción y Evolución del Software · Sistema Bibliotecario · rama `desarr
 
 - Workflow: [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - Pruebas de integración: [`backend/src/persona/persona.integration.spec.ts`](../../backend/src/persona/persona.integration.spec.ts)
+- Informe PDF: [`informe/Taller2.4_CI_GitHub_Actions_Paspuel.pdf`](informe/Taller2.4_CI_GitHub_Actions_Paspuel.pdf) (fuente: [`informe/informe.html`](informe/informe.html))
+- Capturas: [`capturas/`](capturas/) — generadas a partir de la salida real de cada comando (`gh run view` consulta las mismas ejecuciones de la pestaña Actions)
 - Salidas locales y logs completos de GitHub Actions: [`salidas/`](salidas/)
 
 ## Cómo ejecutar
@@ -35,6 +37,8 @@ docker start biblioteca-postgres-test
 cd backend && npm run test:integration
 ```
 
+![Estado inicial](capturas/01-estado-inicial.png)
+
 ## 1. Análisis estático
 
 Se instalaron `eslint`, `@eslint/js` y `typescript-eslint` y se creó `backend/eslint.config.mjs` con la configuración de la guía. El script `lint` usaba `oxlint`; ahora es `eslint "src/**/*.ts"`.
@@ -47,6 +51,12 @@ Se instalaron `eslint`, `@eslint/js` y `typescript-eslint` y se creó `backend/e
 
 Los dos errores provienen del tipo `AnyFn` que se usa en los mocks del repositorio: cada caso de prueba define un valor de retorno distinto, así que la firma genérica es intencional. Se desactivó la regla **solo en esa línea** con un comentario que explica el motivo. Salida: [`salidas/lint.txt`](salidas/lint.txt).
 
+![Instalación y configuración](capturas/02-eslint-instalacion.png)
+
+![Análisis inicial](capturas/03-eslint-analisis-inicial.png)
+
+![Lint final](capturas/04-eslint-lint-final.png)
+
 ## 2. Verificación local de pruebas y compilación
 
 Con el comando de la guía (`--collectCoverageFrom=src/persona/persona.service.ts`), la cobertura salía en **0 %**: `jest.config.js` tenía `rootDir: 'src'`, por lo que la ruta `src/persona/...` no coincidía con ningún archivo. Se cambió a `rootDir: '.'` con `roots: ['<rootDir>/src']` (el reporte queda en `backend/coverage/`, que es la ruta que sube el workflow).
@@ -57,7 +67,15 @@ Con el comando de la guía (`--collectCoverageFrom=src/persona/persona.service.t
 
 `npm ci`, 11/11 pruebas unitarias y `npm run build` correctos. Salidas: [`test-unit.txt`](salidas/test-unit.txt), [`build.txt`](salidas/build.txt).
 
+![Cobertura 0 % antes del ajuste](capturas/06-cobertura-cero-rootdir.png)
+
+![Ajuste de jest.config.js](capturas/06b-jest-config-rootdir.png)
+
+![Verificación local](capturas/05-verificacion-local.png)
+
 ## 3. Workflow de GitHub Actions
+
+![ci.yml inicial](capturas/07-ci-yml-validar-backend.png)
 
 Disparadores: `push` a `desarrollo`, `pruebas` y `master`; `pull_request` hacia `pruebas` y `master`; `workflow_dispatch`. Permisos mínimos (`contents: read`).
 
@@ -68,12 +86,17 @@ Disparadores: `push` a `desarrollo`, `pruebas` y `master`; `pull_request` hacia 
 
 ## 4. Ejecuciones en GitHub
 
+El primer `git push` fue rechazado porque el token de `gh` no tenía el permiso `workflow` (necesario para crear archivos en `.github/workflows/`). Se resolvió con `gh auth refresh -h github.com -s workflow`.
+
+![Commits publicados](capturas/08-commit-push.png)
+
 | # | Commit | Cambio | Resultado | Ejecución |
 |---|---|---|---|---|
 | 1 | `12a33da` | Primer workflow (Jest + build + cobertura) | ✅ success | [47109329961](https://github.com/vieerr/taller-cicd/actions/runs/47109329961) |
 | 2 | `60233fd` | Aserción incorrecta temporal en C01 | ❌ failure | [47109474629](https://github.com/vieerr/taller-cicd/actions/runs/47109474629) |
 | 3 | `ed7f6a8` | Aserción restaurada | ✅ success | [47109618867](https://github.com/vieerr/taller-cicd/actions/runs/47109618867) |
 | 4 | `ca81fa7` | Pruebas unitarias/integración separadas + job PostgreSQL | ✅ success (2 jobs) | [47109712569](https://github.com/vieerr/taller-cicd/actions/runs/47109712569) |
+| 5 | `e5fda75` | Evidencias | ✅ success (2 jobs) | [47110112194](https://github.com/vieerr/taller-cicd/actions/runs/47110112194) |
 
 Los logs completos de cada ejecución están en [`salidas/ci-0*.log`](salidas/). GitHub enmascara el secreto como `***`.
 
@@ -81,8 +104,15 @@ Los logs completos de cada ejecución están en [`salidas/ci-0*.log`](salidas/).
 
 Todos los pasos de `validar-backend` en `success`. El artifact `cobertura-persona` se descargó (`clover.xml`, `coverage-final.json`, `lcov.info`, `lcov-report/`) y reporta la misma cobertura que la ejecución local (95.65 % de sentencias).
 
-<!-- Captura: Actions → ejecución 1 → job validar-backend con todos los pasos en verde -->
-<!-- Captura: sección Artifacts con cobertura-persona -->
+![Ejecuciones del workflow](capturas/09-actions-lista.png)
+
+![Ejecución 1 en verde](capturas/10-run1-verde.png)
+
+![Descarga del artifact](capturas/11-artifact-descarga.png)
+
+![lcov-report del artifact](capturas/12-artifact-lcov-index.png)
+
+![persona.service.ts en el artifact](capturas/13-artifact-lcov-persona-service.png)
 
 ### Ejecución 2 — detección de fallo
 
@@ -102,7 +132,11 @@ Tests:       1 failed, 10 passed, 11 total
 
 El commit siguiente (`ed7f6a8`) revierte la aserción y el pipeline vuelve a verde.
 
-<!-- Captura: Actions → ejecución 2 en rojo con el detalle del paso fallido -->
+![Diff del defecto](capturas/14-defecto-diff.png)
+
+![Ejecución 2 en rojo](capturas/15-run2-rojo.png)
+
+![Ejecución 3 restaurada](capturas/16-run3-restaurado.png)
 
 ## 5. Pruebas de integración con PostgreSQL
 
@@ -130,9 +164,24 @@ Desde el Lab 01, `PersonaService` traduce el código `23505` a `ConflictExceptio
 
 Salida local: [`test-integration.txt`](salidas/test-integration.txt).
 
+![PostgreSQL de pruebas](capturas/17-postgres-pruebas.png)
+
+![Spec de integración (1)](capturas/18a-integration-spec.png)
+
+![Spec de integración (2)](capturas/18b-integration-spec.png)
+
+![Versión de la guía: falla I02](capturas/19-integracion-version-guia.png)
+
+![Ajuste de I02](capturas/20-integracion-ajuste-i02.png)
+
+![Scripts unit/integration](capturas/21-scripts-unit-integration.png)
+
 ### Ejecución 4 — dos jobs en verde
 
 `integracion-postgresql` se ejecuta después de `validar-backend` (`needs`), levanta el service container con health check `pg_isready` y ejecuta I01 e I02 con Node 24.
 
-<!-- Captura: grafo de la ejecución 4 con validar-backend → integracion-postgresql -->
-<!-- Captura: paso "Ejecutar pruebas de integracion" con I01 e I02 -->
+![Secreto y job de integración](capturas/22-secreto-y-job-integracion.png)
+
+![Ejecución 4 con dos jobs](capturas/23-run4-integracion.png)
+
+![Historial final](capturas/24-git-log-final.png)
