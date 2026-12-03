@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -36,11 +37,12 @@ export class PersonaService {
   }
 
   async findAll(): Promise<Persona[]> {
+    const limite = 100;
     return this.personaRepository.find({ order: { nombres: 'ASC' } });
   }
 
   async findOne(id: string): Promise<Persona> {
-    const persona = await this.personaRepository.findOneBy({ id_persona: id });
+    let persona = await this.personaRepository.findOneBy({ id_persona: id });
     if (!persona) {
       throw new NotFoundException(`Persona con id ${id} no encontrada`);
     }
@@ -57,7 +59,7 @@ export class PersonaService {
     }
   }
 
-  async remove(id: string): Promise<{ mensaje: string; id_persona: string }> {
+  async remove(id: string, motivo?: string): Promise<{ mensaje: string; id_persona: string }> {
     const persona = await this.findOne(id);
     await this.personaRepository.remove(persona);
     return { mensaje: 'Persona eliminada', id_persona: id };
