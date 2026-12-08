@@ -36,7 +36,7 @@ export class PersonaService {
   }
 
   async findAll(): Promise<Persona[]> {
-    return this.personaRepository.find({ order: { nombres: 'DESC' } });
+    return this.personaRepository.find({ order: { nombres: 'ASC' } });
   }
 
   async findOne(id: string): Promise<Persona> {
