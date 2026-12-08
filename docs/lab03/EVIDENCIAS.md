@@ -84,6 +84,14 @@ npm run test:integration
 |---|---|---|
 | [#1](https://github.com/vieerr/taller-cicd/pull/1) | `desarrollo` → `pruebas` | Bloqueado con el fallo controlado; mergeado tras el revert |
 | [#2](https://github.com/vieerr/taller-cicd/pull/2) | `pruebas` → `master` | Mergeado con ambos checks en verde; etiquetado `v0.1.0` |
+| [#3](https://github.com/vieerr/taller-cicd/pull/3) | `desarrollo` → `pruebas` | Pruebas de Rol en CI (20 pruebas unitarias); mergeado en verde |
+| [#4](https://github.com/vieerr/taller-cicd/pull/4) | `pruebas` → `master` | Mergeado en verde; etiquetado `v0.2.0` |
+
+**Segunda versión `v0.2.0`.** El job `validar-backend` ejecuta `persona.service.spec.ts` y `rol.service.spec.ts` (20 pruebas) y mide la cobertura de ambos servicios. Se siguió el mismo flujo: PR #3 a `pruebas`, CI en `pruebas`, PR #4 a `master`, CI en `master` y etiqueta anotada `v0.2.0`.
+
+![PR #3](capturas/40-pr3-desarrollo-pruebas.png)
+![pruebas y PR #4](capturas/41-pruebas-y-pr4.png)
+![master y v0.2.0](capturas/42-master-tag-v020.png)
 
 **CRUD de Rol** (`backend/src/rol/`): misma estructura que Persona, con pruebas unitarias R01–R10 (95.65 % de sentencias en `rol.service.ts`) y prueba HTTP contra PostgreSQL ([salida](salidas/rol-smoke.txt)): 201/200/409/400/404 según corresponde.
 
