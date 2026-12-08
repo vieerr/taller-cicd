@@ -1,0 +1,83 @@
+### POST ADMINISTRADOR
+$ curl -X POST localhost:3000/rol -d '{"nombre":"ADMINISTRADOR","descripcion":"Gestiona el sistema"}'
+{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Gestiona el sistema","estado":true}
+HTTP 201
+
+### POST LECTOR
+$ curl -X POST localhost:3000/rol -d '{"nombre":"LECTOR"}'
+{"id_rol":"8908e6e8-5ad4-4150-9888-96efddb9ca30","nombre":"LECTOR","descripcion":null,"estado":true}
+HTTP 201
+
+ids:  
+### GET list
+$ curl -X GET localhost:3000/rol 
+[{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Gestiona el sistema","estado":true},{"id_rol":"8908e6e8-5ad4-4150-9888-96efddb9ca30","nombre":"LECTOR","descripcion":null,"estado":true}]
+HTTP 200
+
+### GET by id
+$ curl -X GET localhost:3000/rol/ 
+[{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Gestiona el sistema","estado":true},{"id_rol":"8908e6e8-5ad4-4150-9888-96efddb9ca30","nombre":"LECTOR","descripcion":null,"estado":true}]
+HTTP 200
+
+### PATCH
+$ curl -X PATCH localhost:3000/rol/ -d '{"descripcion":"Acceso total"}'
+{"message":"Cannot PATCH /rol/","error":"Not Found","statusCode":404}
+HTTP 404
+
+### POST duplicate
+$ curl -X POST localhost:3000/rol -d '{"nombre":"ADMINISTRADOR"}'
+{"message":"El nombre del rol ya está registrado","error":"Conflict","statusCode":409}
+HTTP 409
+
+### POST empty nombre
+$ curl -X POST localhost:3000/rol -d '{"nombre":""}'
+{"message":["nombre should not be empty"],"error":"Bad Request","statusCode":400}
+HTTP 400
+
+### GET not-a-uuid
+$ curl -X GET localhost:3000/rol/not-a-uuid 
+{"message":"Validation failed (uuid is expected)","error":"Bad Request","statusCode":400}
+HTTP 400
+
+### DELETE LECTOR
+$ curl -X DELETE localhost:3000/rol/ 
+{"message":"Cannot DELETE /rol/","error":"Not Found","statusCode":404}
+HTTP 404
+
+### GET deleted LECTOR
+$ curl -X GET localhost:3000/rol/ 
+[{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Gestiona el sistema","estado":true},{"id_rol":"8908e6e8-5ad4-4150-9888-96efddb9ca30","nombre":"LECTOR","descripcion":null,"estado":true}]
+HTTP 200
+
+### GET persona
+$ curl -X GET localhost:3000/persona 
+[]
+HTTP 200
+
+=== RERUN of id-dependent steps (first pass extracted ids with wrong key; id field is id_rol) ===
+### GET by id
+$ curl -X GET localhost:3000/rol/aed1092b-1f7d-4160-8152-b569adc937c0 
+{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Gestiona el sistema","estado":true}
+HTTP 200
+
+### PATCH
+$ curl -X PATCH localhost:3000/rol/aed1092b-1f7d-4160-8152-b569adc937c0 -d '{"descripcion":"Acceso total"}'
+{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Acceso total","estado":true}
+HTTP 200
+
+### DELETE LECTOR
+$ curl -X DELETE localhost:3000/rol/8908e6e8-5ad4-4150-9888-96efddb9ca30 
+{"mensaje":"Rol eliminado","id_rol":"8908e6e8-5ad4-4150-9888-96efddb9ca30"}
+HTTP 200
+
+### GET deleted LECTOR
+$ curl -X GET localhost:3000/rol/8908e6e8-5ad4-4150-9888-96efddb9ca30 
+{"message":"Rol con id 8908e6e8-5ad4-4150-9888-96efddb9ca30 no encontrado","error":"Not Found","statusCode":404}
+HTTP 404
+
+### GET list final
+$ curl -X GET localhost:3000/rol 
+[{"id_rol":"aed1092b-1f7d-4160-8152-b569adc937c0","nombre":"ADMINISTRADOR","descripcion":"Acceso total","estado":true}]
+HTTP 200
+
+free
