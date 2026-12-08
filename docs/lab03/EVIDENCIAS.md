@@ -12,7 +12,9 @@ Construcción y Evolución del Software · Sistema Bibliotecario · rama `desarr
 npm ci
 npm run lint            # ESLint
 npm run typecheck       # tsc --noEmit
-npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
+npm run test:unit       # PersonaService (--runTestsByPath)
+npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts --runTestsByPath src/persona/persona.service.spec.ts
+npm test -- --runInBand --runTestsByPath src/rol/rol.service.spec.ts   # RolService
 npm run build
 # integración: PostgreSQL de pruebas en 127.0.0.1:5435 y DB_TEST_PASSWORD (ver .env.example)
 npm run test:integration
@@ -25,7 +27,7 @@ npm run test:integration
 | Análisis estático (ESLint) | Detecta import, variable y parámetro sin uso y `prefer-const`; corregidos con `--fix` y manualmente | 02–07 |
 | Análisis estático (tsc) | Detecta TS2345 en `persona.integration.spec.ts`; corregido con `toMatchObject({ ...dto })` | 08 |
 | Pruebas y cobertura | 11 pruebas unitarias; `persona.service.ts` 95.65 % stmts / 87.5 % branch / 100 % funcs | 09–11, 17–18 |
-| Workflow | `validar-backend` (Node 22) → `integracion-postgresql` (Node 24 + PostgreSQL 17) | 12–15, 30–32 |
+| Workflow | `validar-backend` (Node 24) → `integracion-postgresql` (Node 24 + PostgreSQL 17) | 12–15, 30–32 |
 | Artifact | `cobertura-persona` descargado desde GitHub | 14, 16–18 |
 | Detección de fallo | Aserción incorrecta en C01 → pipeline rojo → restaurado | 19–20 |
 | Base de pruebas | Contenedor exclusivo (5435), estructura de `persona` igual a desarrollo, datos aislados, copia con `pg_dump` | 21–23, 26–27 |
@@ -36,14 +38,54 @@ npm run test:integration
 
 | Commit | Cambio | Resultado |
 |---|---|---|
-| `12a33da` | Workflow inicial | ✅ [47109329961](https://github.com/vieerr/taller-cicd/actions/runs/47109329961) |
-| `60233fd` | Aserción incorrecta temporal | ❌ [47109474629](https://github.com/vieerr/taller-cicd/actions/runs/47109474629) |
-| `ed7f6a8` | Aserción restaurada | ✅ [47109618867](https://github.com/vieerr/taller-cicd/actions/runs/47109618867) |
-| `ca81fa7` | Integración con PostgreSQL | ✅ [47109712569](https://github.com/vieerr/taller-cicd/actions/runs/47109712569) |
-| `dc7fcfb` | Análisis estático en el pipeline (detecta TS2345) | ❌ [47115891149](https://github.com/vieerr/taller-cicd/actions/runs/47115891149) |
-| `308e939` | Error de tipos corregido | ✅ [47116020681](https://github.com/vieerr/taller-cicd/actions/runs/47116020681) |
-| `25c2550` | Variables sin uso y `let` sin reasignar | ❌ [47116404412](https://github.com/vieerr/taller-cicd/actions/runs/47116404412) |
-| `c5eb727` | Hallazgos de ESLint corregidos | ✅ [47116573413](https://github.com/vieerr/taller-cicd/actions/runs/47116573413) |
+| `1eb3719` | Workflow inicial | ✅ [47109329961](https://github.com/vieerr/taller-cicd/actions/runs/47109329961) |
+| `d39e560` | Aserción incorrecta temporal | ❌ [47109474629](https://github.com/vieerr/taller-cicd/actions/runs/47109474629) |
+| `fefe4f9` | Aserción restaurada | ✅ [47109618867](https://github.com/vieerr/taller-cicd/actions/runs/47109618867) |
+| `ed30e51` | Integración con PostgreSQL | ✅ [47109712569](https://github.com/vieerr/taller-cicd/actions/runs/47109712569) |
+| `db69286` | Análisis estático en el pipeline (detecta TS2345) | ❌ [47115891149](https://github.com/vieerr/taller-cicd/actions/runs/47115891149) |
+| `b9f1db5` | Error de tipos corregido | ✅ [47116020681](https://github.com/vieerr/taller-cicd/actions/runs/47116020681) |
+| `a458aa2` | Variables sin uso y `let` sin reasignar | ❌ [47116404412](https://github.com/vieerr/taller-cicd/actions/runs/47116404412) |
+| `f739538` | Hallazgos de ESLint corregidos | ✅ [47116573413](https://github.com/vieerr/taller-cicd/actions/runs/47116573413) |
+
+## Actualización de la guía (v2)
+
+| Cambio de la guía | Aplicado |
+|---|---|
+| `validar-backend` con Node 24 | `ci.yml` usa `node-version: '24'` en ambos jobs |
+| Paso «Analisis estatico con ESLint» (`npm run lint`) | Paso propio en `validar-backend`, seguido de la verificación de tipos |
+| Pruebas con `--runTestsByPath src/persona/persona.service.spec.ts` | En el paso de cobertura del workflow y en `scripts.test:unit` |
+
+## Finalizar: protección de ramas, Pull Requests y versión v0.1.0
+
+**Ruleset** `proteccion-pruebas-master` (Settings → Rules → Rulesets), activo y sin bypass, sobre `pruebas` y `master`:
+
+- Restrict deletions.
+- Require a pull request before merging (0 aprobaciones).
+- Require status checks to pass: `validar-backend` e `integracion-postgresql`, con «Require branches to be up to date before merging».
+- Block force pushes.
+
+![Ruleset](capturas/34-ruleset.png)
+
+**PR #1 `desarrollo` → `pruebas`.** Antes del merge se introdujo un fallo controlado en el servicio: `findAll` ordenado `DESC`, que hace fallar C04. El pipeline quedó rojo y GitHub rechazó el merge con «the base branch policy prohibits the merge» (`mergeStateStatus: BLOCKED`). Se revirtió el cambio, ambos jobs pasaron y el PR quedó `CLEAN`.
+
+![Fallo controlado](capturas/35-fallo-controlado-diff.png)
+![Merge bloqueado](capturas/36-pr-bloqueado.png)
+![PR en verde](capturas/37-pr-verde.png)
+
+**Validación en `pruebas`.** El merge disparó CI por `push` en `pruebas` y terminó en verde. Después se abrió el **PR #2 `pruebas` → `master`**, con ambos jobs aprobados.
+
+![pruebas validada](capturas/38-pruebas-validada.png)
+
+**Versión estable.** La ejecución de CI en `master` terminó con éxito y se creó la etiqueta anotada **`v0.1.0`** sobre ese commit: CRUD de Persona y Rol con pruebas unitarias, integración con PostgreSQL y CI.
+
+![master y tag](capturas/39-master-y-tag.png)
+
+| PR | Ramas | Resultado |
+|---|---|---|
+| [#1](https://github.com/vieerr/taller-cicd/pull/1) | `desarrollo` → `pruebas` | Bloqueado con el fallo controlado; mergeado tras el revert |
+| [#2](https://github.com/vieerr/taller-cicd/pull/2) | `pruebas` → `master` | Mergeado con ambos checks en verde; etiquetado `v0.1.0` |
+
+**CRUD de Rol** (`backend/src/rol/`): misma estructura que Persona, con pruebas unitarias R01–R10 (95.65 % de sentencias en `rol.service.ts`) y prueba HTTP contra PostgreSQL ([salida](salidas/rol-smoke.txt)): 201/200/409/400/404 según corresponde.
 
 ## Notas
 
