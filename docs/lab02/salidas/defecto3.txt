@@ -1,0 +1,58 @@
+$ git diff -- src/persona/persona.service.ts
+diff --git a/backend/src/persona/persona.service.ts b/backend/src/persona/persona.service.ts
+index c94ab29..ea2edbf 100644
+--- a/backend/src/persona/persona.service.ts
++++ b/backend/src/persona/persona.service.ts
+@@ -59,7 +59,8 @@ export class PersonaService {
+ 
+   async remove(id: string): Promise<{ mensaje: string; id_persona: string }> {
+     const persona = await this.findOne(id);
+-    await this.personaRepository.remove(persona);
++    // DEFECTO 3: se omite la eliminación (solo para el ejercicio)
++    void persona;
+     return { mensaje: 'Persona eliminada', id_persona: id };
+   }
+ }
+$ npm test -- persona.service.spec.ts
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts
+
+(node:185808) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL src/persona/persona.service.spec.ts
+  PersonaService
+    ✓ C01 create: registro correcto (143 ms)
+    ✓ C02 create: identificación duplicada (17 ms)
+    ✓ C03 create: error inesperado de BD (6 ms)
+    ✓ C04 findAll: retorna lista (4 ms)
+    ✓ C05 findOne: UUID existente (3 ms)
+    ✓ C06 findOne: UUID inexistente (3 ms)
+    ✓ C07 update: actualización correcta (3 ms)
+    ✓ C08 update: UUID inexistente (3 ms)
+    ✕ C09 remove: eliminación correcta (5 ms)
+    ✓ C10 remove: UUID inexistente (2 ms)
+
+  ● PersonaService › C09 remove: eliminación correcta
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: {"apellidos": "Paspuel Castillo", "correo": "olivier.paspuel@example.com", "estado": true, "id_persona": "550e8400-e29b-41d4-a716-446655440000", "identificacion": "1234567890", "nombres": "Olivier Flavio", "telefono": "0991234567"}
+
+    Number of calls: 0
+
+      196 |
+      197 |     // Assert
+    > 198 |     expect(repo.remove).toHaveBeenCalledWith(entidad);
+          |                         ^
+      199 |     expect(resultado).toEqual({ mensaje: 'Persona eliminada', id_persona: id });
+      200 |   });
+      201 |
+
+      at Object.<anonymous> (persona/persona.service.spec.ts:198:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        1.481 s, estimated 2 s
+Ran all test suites matching /persona.service.spec.ts/i.

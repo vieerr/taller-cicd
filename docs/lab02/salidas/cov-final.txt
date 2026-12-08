@@ -1,0 +1,28 @@
+
+> backend@0.0.1 test:cov
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage persona.service.spec.ts --collectCoverageFrom=persona/persona.service.ts --verbose
+
+PASS src/persona/persona.service.spec.ts
+  PersonaService
+    ✓ C01 create: registro correcto (120 ms)
+    ✓ C02 create: identificación duplicada (12 ms)
+    ✓ C03 create: error inesperado de BD (4 ms)
+    ✓ C04 findAll: retorna lista (2 ms)
+    ✓ C05 findOne: UUID existente (3 ms)
+    ✓ C06 findOne: UUID inexistente (2 ms)
+    ✓ C07 update: actualización correcta (3 ms)
+    ✓ C08 update: UUID inexistente (2 ms)
+    ✓ C09 remove: eliminación correcta (2 ms)
+    ✓ C10 remove: UUID inexistente (3 ms)
+
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   95.65 |     87.5 |     100 |   95.45 |                   
+ persona.service.ts |   95.65 |     87.5 |     100 |   95.45 | 56                
+--------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.474 s, estimated 2 s
+Ran all test suites matching /persona.service.spec.ts/i.

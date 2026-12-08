@@ -1,0 +1,64 @@
+$ git diff -- src/persona/persona.service.ts
+diff --git a/backend/src/persona/persona.service.ts b/backend/src/persona/persona.service.ts
+index c94ab29..cbd9411 100644
+--- a/backend/src/persona/persona.service.ts
++++ b/backend/src/persona/persona.service.ts
+@@ -17,9 +17,10 @@ export class PersonaService {
+   ) {}
+ 
+   private manejarError(error: unknown): never {
++    // DEFECTO 2: código de error incorrecto (solo para el ejercicio)
+     if (
+       error instanceof QueryFailedError &&
+-      (error.driverError as { code?: string } | undefined)?.code === '23505'
++      (error.driverError as { code?: string } | undefined)?.code === '23503'
+     ) {
+       throw new ConflictException('La identificación ya está registrada');
+     }
+$ npm test -- persona.service.spec.ts
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts
+
+(node:184540) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL src/persona/persona.service.spec.ts
+  PersonaService
+    ✓ C01 create: registro correcto (144 ms)
+    ✕ C02 create: identificación duplicada (24 ms)
+    ✓ C03 create: error inesperado de BD (3 ms)
+    ✓ C04 findAll: retorna lista (2 ms)
+    ✓ C05 findOne: UUID existente (2 ms)
+    ✓ C06 findOne: UUID inexistente (3 ms)
+    ✓ C07 update: actualización correcta (3 ms)
+    ✓ C08 update: UUID inexistente (2 ms)
+    ✓ C09 remove: eliminación correcta (3 ms)
+    ✓ C10 remove: UUID inexistente (2 ms)
+
+  ● PersonaService › C02 create: identificación duplicada
+
+    expect(received).rejects.toThrow(expected)
+
+    Expected constructor: ConflictException
+    Received constructor: QueryFailedError
+
+    Received message: "dup"
+
+          22 |
+          23 | const crearErrorDuplicado = (): QueryFailedError =>
+        > 24 |   new QueryFailedError(
+             |   ^
+          25 |     'INSERT INTO persona ...',
+          26 |     [],
+          27 |     Object.assign(new Error('dup'), { code: '23505' }),
+
+      at crearErrorDuplicado (persona/persona.service.spec.ts:24:3)
+      at Object.<anonymous> (persona/persona.service.spec.ts:90:33)
+      at Object.toThrow (../node_modules/expect/build/index.js:218:22)
+      at Object.<anonymous> (persona/persona.service.spec.ts:96:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        1.493 s, estimated 2 s
+Ran all test suites matching /persona.service.spec.ts/i.

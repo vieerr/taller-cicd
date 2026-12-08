@@ -1,0 +1,18 @@
+
+> backend@0.0.1 test:integration
+> npm test -- --runInBand --runTestsByPath src/persona/persona.integration.spec.ts --verbose
+
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/persona/persona.integration.spec.ts --verbose
+
+PASS src/persona/persona.integration.spec.ts
+  PersonaService - Integracion
+    ✓ I01: guarda persona en PostgreSQL (30 ms)
+    ✓ I02: error por identificacion duplicada (116 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        1.585 s, estimated 2 s
+Ran all test suites within paths "src/persona/persona.integration.spec.ts".
