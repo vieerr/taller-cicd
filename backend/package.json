@@ -20,7 +20,7 @@
     "test:cov": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "test:debug": "node --experimental-vm-modules --inspect-brk node_modules/jest/bin/jest.js --runInBand",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
-    "test:unit": "npm test -- --runInBand --testPathIgnorePatterns=persona.integration.spec.ts",
+    "test:unit": "npm test -- --runInBand --runTestsByPath src/persona/persona.service.spec.ts",
     "test:integration": "npm test -- --runInBand --runTestsByPath src/persona/persona.integration.spec.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

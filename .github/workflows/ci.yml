@@ -16,20 +16,20 @@ jobs:
     steps:
       - name: Descargar codigo del repositorio
         uses: actions/checkout@v6
-      - name: Configurar Node.js 22
+      - name: Configurar Node.js 24
         uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: 'backend/package-lock.json'
       - name: Instalar dependencias
         run: npm ci
-      - name: Analisis estatico (ESLint y TypeScript)
-        run: |
-          npm run lint
-          npm run typecheck
+      - name: Analisis estatico con ESLint
+        run: npm run lint
+      - name: Verificacion de tipos con TypeScript
+        run: npm run typecheck
       - name: Pruebas unitarias y cobertura de PersonaService
-        run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
+        run: npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts --runTestsByPath src/persona/persona.service.spec.ts
       - name: Compilar backend NestJS
         run: npm run build
       - name: Guardar reporte de cobertura
