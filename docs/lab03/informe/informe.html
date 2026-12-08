@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Taller 2.4 — CI del backend Persona con GitHub Actions</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 15mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", sans-serif; font-size: 9.4pt; line-height: 1.45; color: #1f2328; margin: 0; }
+  h1 { font-size: 14pt; color: #0f3d2e; border-bottom: 2px solid #0f3d2e; padding-bottom: 3px; margin: 0 0 8px; }
+  h2 { font-size: 10.5pt; color: #1d3557; margin: 10px 0 4px; }
+  p { margin: 4px 0 6px; text-align: justify; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.2pt; background: #eef1f5; padding: 1px 4px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.4pt; page-break-inside: avoid; }
+  th { background: #0f3d2e; color: #fff; text-align: left; padding: 4px 6px; }
+  td { border: 1px solid #c9d1d9; padding: 3px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f6f8fa; }
+  figure { margin: 6px 0 10px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 240mm; border: 1px solid #d0d7de; }
+  figure.s img { max-height: 95mm; }
+  figure.m img { max-height: 135mm; }
+  figcaption { font-size: 7.9pt; font-style: italic; color: #57606a; margin-top: 3px; }
+  .page { page-break-before: always; }
+  .ok { color: #1a7f37; font-weight: bold; } .ko { color: #cf222e; font-weight: bold; }
+  .cover { height: 262mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cover .uni { margin-top: 18mm; font-weight: bold; color: #0f3d2e; font-size: 11pt; }
+  .cover .materia { color: #57606a; font-size: 8.8pt; margin-top: 3px; }
+  .cover .titulo { margin-top: 50mm; font-size: 17pt; font-weight: bold; color: #0f3d2e; }
+  .cover .sub { font-size: 15pt; font-weight: bold; color: #0f3d2e; margin-top: 2px; }
+  .cover .lab { font-size: 9.4pt; color: #57606a; margin-top: 6px; }
+  .cover table { width: 75%; margin-top: 40mm; font-size: 9pt; }
+  .cover td { border: none; border-bottom: 1px solid #c9d1d9; background: none !important; padding: 7px 4px; text-align: left; }
+  .cover td:first-child { font-weight: bold; color: #1d3557; width: 30%; }
+  .cover .pie { margin-top: auto; font-size: 8.2pt; color: #57606a; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="uni">UNIVERSIDAD DE LAS FUERZAS ARMADAS ESPE</div>
+  <div class="materia">Construcción y Evolución del Software · NRC 36847 · Segundo Parcial</div>
+  <div class="titulo">Taller 2.4</div>
+  <div class="sub">CI del backend Persona con GitHub Actions</div>
+  <div class="lab">Laboratorio 03 · Análisis estático, pruebas, cobertura e integración con PostgreSQL</div>
+  <table>
+    <tr><td>Estudiante</td><td>Flavio Olivier Paspuel Castillo</td></tr>
+    <tr><td>Modalidad</td><td>Trabajo individual</td></tr>
+    <tr><td>Proyecto</td><td>Sistema Bibliotecario (<code>taller-cicd</code>)</td></tr>
+    <tr><td>Repositorio</td><td>github.com/vieerr/taller-cicd · rama <code>desarrollo</code></td></tr>
+    <tr><td>Fecha</td><td>3 de diciembre de 2026</td></tr>
+  </table>
+  <div class="pie">GitHub Actions · Node.js 22 / 24 · NestJS 12 · Jest 29 · ESLint 10 · PostgreSQL 17</div>
+</section>
+
+<!-- 1 -->
+<section class="page">
+<h1>1. Estado inicial y flujo de CI</h1>
+<p>Repositorio <code>taller-cicd</code>, rama <code>desarrollo</code>, con la suite Jest del Laboratorio 02. El pipeline sigue la secuencia:
+<em>push / Pull Request → npm ci → análisis estático → Jest + cobertura → build → artifact → integración con PostgreSQL</em>.</p>
+<figure class="s"><img src="../capturas/01-estado-inicial.png"><figcaption>Figura 1. Rama y archivos de partida.</figcaption></figure>
+<table>
+  <tr><th>Etapa</th><th>Responsabilidad</th></tr>
+  <tr><td>Push o Pull Request</td><td>Dispara la ejecución (<code>desarrollo</code>, <code>pruebas</code>, <code>master</code>; también manual con <code>workflow_dispatch</code>).</td></tr>
+  <tr><td>Análisis estático</td><td>ESLint y <code>tsc --noEmit</code> detectan errores sin ejecutar el código.</td></tr>
+  <tr><td>Jest + cobertura</td><td>Pruebas unitarias de <code>PersonaService</code> sin base de datos; reporte de cobertura como artifact.</td></tr>
+  <tr><td>Build</td><td>Comprueba que el backend NestJS compila.</td></tr>
+  <tr><td>Integración</td><td>Job con PostgreSQL 17 como service container; se ejecuta solo si el anterior pasa.</td></tr>
+</table>
+
+</section>
+<section class="page">
+<h1>2. Análisis estático</h1>
+<p>Se instalaron <code>eslint</code>, <code>@eslint/js</code> y <code>typescript-eslint</code> con la configuración recomendada de la guía, y el script <code>lint</code>.</p>
+<figure><img src="../capturas/02-eslint-config.png" style="max-height:200mm"><figcaption>Figura 2. Instalación y <code>eslint.config.mjs</code>.</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Detección de variables e imports sin uso</h2>
+<p>Para comprobar el análisis se introdujeron en <code>persona.service.ts</code> cuatro defectos típicos: un import sin uso, una variable sin uso, un parámetro sin uso y un <code>let</code> que nunca se reasigna.</p>
+<figure class="m"><img src="../capturas/03-eslint-defectos-diff.png"><figcaption>Figura 3. Cambios introducidos en el servicio.</figcaption></figure>
+<figure class="s"><img src="../capturas/04-eslint-deteccion-local.png"><figcaption>Figura 4. ESLint detecta los 4 errores (<code>no-unused-vars</code>, <code>prefer-const</code>).</figcaption></figure>
+</section>
+
+<section class="page">
+<figure class="m"><img src="../capturas/05-eslint-deteccion-ci.png"><figcaption>Figura 5. El pipeline también los detecta: el paso de análisis estático falla y las pruebas y el build no se ejecutan.</figcaption></figure>
+<h2>Corrección</h2>
+<p><code>eslint --fix</code> corrigió automáticamente <code>prefer-const</code>; los elementos sin uso se eliminaron manualmente.</p>
+<figure class="s"><img src="../capturas/06-eslint-fix.png"><figcaption>Figura 6. Después de <code>--fix</code> quedan los 3 errores que requieren intervención manual.</figcaption></figure>
+</section>
+
+<section class="page">
+<figure class="m"><img src="../capturas/07-eslint-corregido.png"><figcaption>Figura 7. Corrección final: <code>npm run lint</code> y <code>npm run typecheck</code> terminan con exit 0.</figcaption></figure>
+<h2>Error de tipos detectado por TypeScript</h2>
+<p>Al incorporar <code>tsc --noEmit</code> al pipeline se detectó un error real en <code>persona.integration.spec.ts</code>: <code>toMatchObject(dto)</code> no acepta una clase sin firma de índice. El build no lo detectaba porque excluye los archivos de prueba. Se corrigió con <code>toMatchObject({ ...dto })</code>.</p>
+<figure class="m"><img src="../capturas/08-tsc-deteccion-ci.png"><figcaption>Figura 8. Error TS2345 detectado en GitHub Actions.</figcaption></figure>
+</section>
+
+<!-- 3 -->
+<section class="page">
+<h1>3. Pruebas, compilación y cobertura</h1>
+<figure class="m"><img src="../capturas/09-verificacion-local.png"><figcaption>Figura 9. Verificación local: <code>npm ci</code>, 11 pruebas, cobertura de <code>PersonaService</code> y build.</figcaption></figure>
+<p>Con <code>rootDir: 'src'</code> en <code>jest.config.js</code>, el filtro <code>--collectCoverageFrom=src/persona/persona.service.ts</code> no coincidía con ningún archivo (0 %). Se ajustó <code>rootDir</code> a la raíz de <code>backend</code>.</p>
+<figure class="s"><img src="../capturas/10-cobertura-cero.png"><figcaption>Figura 10. Cobertura en 0 % antes del ajuste.</figcaption></figure>
+</section>
+
+<section class="page">
+<figure class="m"><img src="../capturas/11-cobertura-local.png"><figcaption>Figura 11. Cobertura con <code>test:unit</code>: 95.65 % sentencias, 87.5 % ramas, 100 % funciones.</figcaption></figure>
+<table>
+  <tr><th>Archivo</th><th>% Stmts</th><th>% Branch</th><th>% Funcs</th><th>% Lines</th><th>Sin cubrir</th></tr>
+  <tr><td><code>persona.service.ts</code></td><td>95.65</td><td>87.5</td><td>100</td><td>95.45</td><td>56 (catch de <code>update</code>)</td></tr>
+</table>
+</section>
+
+<!-- 4 -->
+<section class="page">
+<h1>4. Workflow <code>ci.yml</code></h1>
+<figure><img src="../capturas/12-ci-yml.png" style="max-height:245mm"><figcaption>Figura 12. <code>.github/workflows/ci.yml</code>: jobs <code>validar-backend</code> e <code>integracion-postgresql</code>.</figcaption></figure>
+</section>
+
+<!-- 5 -->
+<section class="page">
+<h1>5. Ejecución en GitHub Actions</h1>
+<figure class="m"><img src="../capturas/13-actions-ejecuciones.png"><figcaption>Figura 13. Ejecuciones del workflow en <code>desarrollo</code>: verdes y rojas según el cambio publicado.</figcaption></figure>
+<figure class="s"><img src="../capturas/14-run1-resumen-artifact.png"><figcaption>Figura 14. Primera ejecución: job <code>validar-backend</code> en verde y artifact <code>cobertura-persona</code>.</figcaption></figure>
+</section>
+
+<section class="page">
+<figure class="m"><img src="../capturas/15-run1-pasos.png"><figcaption>Figura 15. Pasos del job y salida de Jest con la tabla de cobertura en el runner.</figcaption></figure>
+<figure class="s"><img src="../capturas/16-artifact-descarga.png"><figcaption>Figura 16. Descarga del artifact <code>cobertura-persona</code>.</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Reporte de cobertura (artifact)</h2>
+<figure class="s"><img src="../capturas/17-coverage-index.png"><figcaption>Figura 17. <code>lcov-report/index.html</code> descargado de GitHub.</figcaption></figure>
+<figure class="m"><img src="../capturas/18-coverage-persona-service.png" style="max-height:185mm"><figcaption>Figura 18. Detalle de <code>persona.service.ts</code>: la línea 56 es la única sin cubrir.</figcaption></figure>
+</section>
+
+<!-- 6 -->
+<section class="page">
+<h1>6. Detección de fallo en las pruebas</h1>
+<p>Se introdujo temporalmente una aserción incorrecta en C01 (se esperan 2 llamadas a <code>repo.create</code>; el servicio hace 1).</p>
+<figure class="s"><img src="../capturas/19-defecto-c01-diff.png"><figcaption>Figura 19. Aserción incorrecta temporal.</figcaption></figure>
+<figure class="m"><img src="../capturas/20-run2-rojo.png" style="max-height:150mm"><figcaption>Figura 20. Pipeline en rojo: falla C01, el build se omite y la cobertura se sube igual (<code>if: always()</code>). El commit siguiente restauró la aserción.</figcaption></figure>
+</section>
+
+<!-- 7 -->
+<section class="page">
+<h1>7. Base de datos de pruebas e integración</h1>
+<p><code>DB_TEST_PASSWORD</code> se definió en <code>.env</code> (no versionado) y se creó un PostgreSQL 17 exclusivo para pruebas en <code>127.0.0.1:5435</code>, separado de la base de desarrollo (puerto 5434).</p>
+<figure class="s"><img src="../capturas/21-db-pruebas-docker.png"><figcaption>Figura 21. Creación del contenedor de pruebas y <code>pg_isready</code>.</figcaption></figure>
+<figure class="s"><img src="../capturas/22-db-contenedores.png"><figcaption>Figura 22. Dos bases independientes: <code>biblioteca_db</code> (desarrollo) y <code>biblioteca_test_db</code> (pruebas).</figcaption></figure>
+</section>
+
+<section class="page">
+<p>TypeORM (<code>synchronize: true</code>) crea en la base de pruebas una copia de la estructura de <code>persona</code>: mismas columnas, tipos, clave primaria y restricción <code>UNIQUE</code>.</p>
+<figure class="m"><img src="../capturas/23-db-esquemas.png"><figcaption>Figura 23. Tabla <code>persona</code> en desarrollo (arriba) y en pruebas (abajo).</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Pruebas de integración I01 e I02</h2>
+<p>El archivo de la guía esperaba el error crudo de PostgreSQL en I02, pero <code>PersonaService</code> lo traduce a <code>ConflictException</code> (HTTP 409). Se ajustó la aserción para validar ese comportamiento.</p>
+<figure class="m"><img src="../capturas/24-integracion-guia-falla.png" style="max-height:120mm"><figcaption>Figura 24. Versión de la guía: I01 aprueba, I02 recibe <code>ConflictException</code>.</figcaption></figure>
+</section>
+<section class="page">
+<figure><img src="../capturas/25-integracion-ajuste.png" style="max-height:245mm"><figcaption>Figura 25. Cambios respecto a la guía (imports <code>.js</code>, I02) y ejecución con 2 pruebas aprobadas.</figcaption></figure>
+</section>
+
+<section class="page">
+<figure class="s"><img src="../capturas/26-db-datos-aislados.png"><figcaption>Figura 26. Tras las pruebas, el registro queda solo en la base de pruebas; la de desarrollo no se modifica.</figcaption></figure>
+<figure class="s"><img src="../capturas/27-db-copia-pgdump.png"><figcaption>Figura 27. Copia de la base de pruebas con <code>pg_dump</code> (<code>salidas/biblioteca_test_db.sql</code>).</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Separación de pruebas y job de integración</h2>
+<figure class="m"><img src="../capturas/28-scripts-unit-integration.png" style="max-height:150mm"><figcaption>Figura 28. Scripts <code>test:unit</code> (11 pruebas) y <code>test:integration</code> (2 pruebas) y build.</figcaption></figure>
+<figure class="s"><img src="../capturas/29-secreto-github.png" style="max-height:80mm"><figcaption>Figura 29. Secreto <code>DB_TEST_PASSWORD</code> registrado en el repositorio.</figcaption></figure>
+</section>
+
+<section class="page">
+<figure class="s"><img src="../capturas/30-run-final-resumen.png"><figcaption>Figura 30. Ejecución final: <code>validar-backend</code> → <code>integracion-postgresql</code> en verde, con artifact.</figcaption></figure>
+<figure class="m"><img src="../capturas/31-run-final-validar-backend.png" style="max-height:150mm"><figcaption>Figura 31. Análisis estático y pruebas unitarias con cobertura en el runner.</figcaption></figure>
+</section>
+
+<section class="page">
+<figure><img src="../capturas/32-run-final-integracion.png" style="max-height:200mm"><figcaption>Figura 32. Service container PostgreSQL 17 e I01/I02 aprobados en GitHub Actions.</figcaption></figure>
+</section>
+
+<!-- 8 -->
+<section class="page">
+<h1>8. Evidencia en Git</h1>
+<figure class="m"><img src="../capturas/33-commits-github.png" style="max-height:165mm"><figcaption>Figura 33. Commits de la rama <code>desarrollo</code> en GitHub con el estado del pipeline (✓ / ✗).</figcaption></figure>
+<figure class="s"><img src="../capturas/34-git-log.png"><figcaption>Figura 34. Historial local sincronizado con <code>origin/desarrollo</code>.</figcaption></figure>
+</section>
+
+<section class="page">
+<table>
+  <tr><th>Commit</th><th>Cambio</th><th>Pipeline</th></tr>
+  <tr><td><code>12a33da</code></td><td>Workflow inicial: Jest, build y cobertura</td><td class="ok">success</td></tr>
+  <tr><td><code>60233fd</code> / <code>ed7f6a8</code></td><td>Aserción incorrecta temporal / restaurada</td><td><span class="ko">failure</span> → <span class="ok">success</span></td></tr>
+  <tr><td><code>ca81fa7</code></td><td>Integración con PostgreSQL y job <code>integracion-postgresql</code></td><td class="ok">success</td></tr>
+  <tr><td><code>dc7fcfb</code> / <code>308e939</code></td><td>Análisis estático en el pipeline / error de tipos corregido</td><td><span class="ko">failure</span> → <span class="ok">success</span></td></tr>
+  <tr><td><code>25c2550</code> / <code>c5eb727</code></td><td>Variables sin uso y <code>prefer-const</code> / corregidos</td><td><span class="ko">failure</span> → <span class="ok">success</span></td></tr>
+</table>
+
+<h1 style="margin-top:12px">9. Registro del uso del asistente de IA</h1>
+<p>Herramienta: Claude Code (Anthropic) en la terminal, con acceso al repositorio. Cada resultado se verificó con ESLint, Jest, el build y GitHub Actions.</p>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:31%">Consulta</th><th style="width:35%">Respuesta (resumen)</th><th>Verificación</th></tr>
+  <tr><td>P1</td><td>Aplicar la guía del Laboratorio 03 sobre el proyecto.</td><td>Revisó la guía, el repositorio y el entorno; propuso el orden de commits para obtener ejecuciones verdes y rojas.</td><td>Ejecuciones de la Fig. 13.</td></tr>
+  <tr><td>P2</td><td>¿Por qué la cobertura sale en 0 %?</td><td><code>rootDir: 'src'</code> desplaza la ruta del filtro; propuso <code>rootDir: '.'</code>.</td><td>95.65 % local y en el artifact (Fig. 11, 17).</td></tr>
+  <tr><td>P3</td><td>Validar que el análisis detecta variables sin uso.</td><td>Introducir defectos controlados, ejecutar ESLint local y en CI, y corregirlos con <code>--fix</code> y manualmente.</td><td>Fig. 4–7.</td></tr>
+  <tr><td>P4</td><td>¿Qué más puede detectar el análisis estático?</td><td>Agregar <code>tsc --noEmit</code>: encontró el error TS2345 en el spec de integración.</td><td>Fig. 8; pipeline verde tras la corrección.</td></tr>
+  <tr><td>P5</td><td>I02 de la guía falla contra PostgreSQL.</td><td><code>PersonaService</code> traduce 23505 a <code>ConflictException</code>; ajustar la prueba, no el servicio.</td><td>Fig. 24–25.</td></tr>
+  <tr><td>P6</td><td>Manejo de la contraseña de pruebas.</td><td>Clave aleatoria en <code>.env</code>, secreto en GitHub; nunca en código ni en logs.</td><td>GitHub la enmascara como <code>***</code>.</td></tr>
+</table>
+
+<h2>Conclusiones</h2>
+<ul>
+  <li>Cada push ejecuta análisis estático, pruebas, cobertura y build en un runner limpio.</li>
+  <li>El pipeline bloqueó los tres tipos de defecto probados: variables sin uso (ESLint), error de tipos (tsc) y prueba fallida (Jest).</li>
+  <li>La base de pruebas replica la estructura de <code>persona</code> y mantiene los datos aislados de desarrollo.</li>
+  <li>Las pruebas de integración confirman la restricción <code>UNIQUE</code> real y la respuesta 409 del servicio.</li>
+</ul>
+</section>
+
+</body>
+</html>
